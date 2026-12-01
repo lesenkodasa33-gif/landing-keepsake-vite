@@ -1,15 +1,16 @@
 import sharp from 'sharp';
-import { readdirSync, mkdirSync } from 'node:fs';
+import { readdirSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
 const input = 'src/assets/images-src';
 const output = 'src/assets/images';
 
 const sets = {
-  work: [400, 800],
-  journal: [150, 300],
+  work: [180, 358],
+  journal: [75, 150],
 };
 
+rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 
 for (const file of readdirSync(input)) {
