@@ -1,4 +1,6 @@
 header.header
-  .header-inner
+  .container.header__inner
     include logo
     include navigation
+    a.header__button(href='#contact', aria-label='Contact us')
+      +icon('heart')

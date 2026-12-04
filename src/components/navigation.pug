@@ -1,1 +1,9 @@
-// styles go here
+nav.navigation(aria-label='Main navigation')
+  ul.navigation__list
+    each item in navItems
+      li.navigation__item
+        a.navigation__link(
+          href=item.href,
+          class={ 'navigation__link--active': item.active },
+          aria-current=item.active ? 'page' : false
+        )= item.label

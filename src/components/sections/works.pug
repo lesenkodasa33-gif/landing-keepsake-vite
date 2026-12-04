@@ -1,0 +1,18 @@
+section#works.works
+  .container
+    each category, i in categories
+      input.works__radio(
+        type='radio',
+        name='works-filter',
+        id=`filter-${category.id}`,
+        value=category.id,
+        checked=i === 0
+      )
+    +section-heading('Our awesome works')
+      .works__filters(role='group', aria-label='Filter works')
+        each category in categories
+          label.filter(for=`filter-${category.id}`)= category.label
+    ul.works__grid
+      each work in works
+        li.works__item(data-category=work.category)
+          +work-card(work)

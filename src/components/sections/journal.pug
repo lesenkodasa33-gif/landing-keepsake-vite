@@ -1,0 +1,23 @@
+section#journal.journal
+  .container
+    +section-heading('From the journal')
+    ul.journal__grid
+      each post in posts
+        li.journal__item
+          article.journal-card
+            +picture(post.image, post.alt, {
+              widths: [75, 150],
+              width: 150,
+              height: 150,
+              sizes: '(min-width: 601px) 110px, 90px',
+              imgClass: 'journal-card__image',
+            })
+            .journal-card__content
+              span.journal-card__meta
+                = post.category
+                if post.date
+                  |
+                  | / #{ post.date }
+              h3.journal-card__title= post.title
+              p.journal-card__text= post.text
+              a.journal-card__link(href='#contact', aria-label=`Read more: ${post.title}`) Read more

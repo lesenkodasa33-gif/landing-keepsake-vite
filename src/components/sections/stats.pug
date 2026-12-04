@@ -1,0 +1,7 @@
+section.stats
+  .container
+    ul.stats__grid
+      each stat in stats
+        li.stat
+          strong.stat__value= stat.value
+          span.stat__label= stat.label

@@ -1,1 +1,31 @@
-// styles go here
+- const year = new Date().getFullYear();
+
+footer#contact.footer
+  .container
+    .footer__grid
+      .footer__column
+        h2.footer__title About us
+        p.footer__text We are Keepsake, a creative digital and branding agency.
+        a.footer__link(href='#about') Read more
+      each column in footerColumns
+        .footer__column
+          h2.footer__title= column.title
+          each link in column.links
+            a.footer__link(href=link.href)= link.label
+      .footer__column
+        h2.footer__title Stay in touch
+        p.footer__text Get our latest news and updates.
+        form.footer__form
+          label.visually-hidden(for='footer-email') Your email address
+          input#footer-email.footer__input(
+            type='email',
+            placeholder='Your email address',
+            required
+          )
+          button.footer__submit(type='submit') Subscribe
+    .footer__bottom
+      p.footer__copy © #{ year } Keepsake. All rights reserved.
+      ul.footer__socials
+        each social in socials
+          li
+            a.footer__social(href='#contact', aria-label=social.label)= social.short

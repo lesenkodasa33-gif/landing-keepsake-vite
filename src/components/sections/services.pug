@@ -1,0 +1,12 @@
+section.services
+  .container
+    +section-heading('What we do')
+    p.section-description We are a small team of designers and makers who help brands look their best online and offline.
+    ul.services__grid
+      each service in services
+        li.services__item
+          article.service-card
+            .service-card__icon(class={ 'service-card__icon--heart': service.icon === 'heart' })
+              +icon(service.icon)
+            h3.service-card__title= service.title
+            p.service-card__text= service.text

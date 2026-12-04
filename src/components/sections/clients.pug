@@ -1,0 +1,19 @@
+section.clients
+  .container
+    +section-heading('Clients & good words')
+    p.section-description Some of the teams that trusted us with their brands.
+    ul.clients__list
+      each client in clients
+        li.clients__item= client
+    figure.testimonial
+      span.testimonial__quote(aria-hidden='true') “
+      blockquote.testimonial__text
+        p Keepsake turned a vague brief into a brand we are proud of. The team was fast, honest about trade-offs and obsessed with the details.
+      figcaption.testimonial__author
+        span.testimonial__avatar(aria-hidden='true') OM
+        span.testimonial__info
+          strong.testimonial__name Olena Marchenko
+          span.testimonial__role Marketing Lead, Nordly
+      .testimonial__controls(aria-hidden='true')
+        span.testimonial__dot.testimonial__dot--active
+        span.testimonial__dot

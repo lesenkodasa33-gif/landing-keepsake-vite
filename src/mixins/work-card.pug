@@ -1,0 +1,9 @@
+mixin work-card(work)
+  article.work-card
+    +picture(work.image, work.alt, {
+      imgClass: 'work-card__img',
+      sizes:
+        '(min-width: 1300px) 383px, (min-width: 601px) 30vw, (min-width: 381px) 45vw, 90vw',
+    })
+    a.work-card__overlay(href='#contact', aria-label=`View project: ${work.title}`)
+      span.work-card__plus +
