@@ -1,0 +1,10 @@
+@use '../abstracts' as *;
+
+.container {
+  width: 92%;
+  margin: 0 auto;
+
+  @include mq(lg) {
+    width: min(#{$container-width}, 90%);
+  }
+}

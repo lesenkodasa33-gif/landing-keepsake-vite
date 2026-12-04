@@ -1,0 +1,31 @@
+@use '../abstracts' as *;
+
+.header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-white);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(10);
+    min-height: rem(65);
+
+    @include mq(md) {
+      gap: rem(25);
+      min-height: rem(75);
+    }
+  }
+
+  &__button {
+    @include center-box(rem(38));
+
+    background: var(--color-accent);
+    color: var(--color-white);
+    transition: background $transition;
+
+    &:hover {
+      background: var(--color-accent-hover);
+    }
+  }
+}

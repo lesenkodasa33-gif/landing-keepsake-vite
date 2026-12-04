@@ -1,0 +1,115 @@
+@use '../abstracts' as *;
+
+.footer {
+  padding: rem(45) 0 rem(20);
+  background: var(--color-footer);
+  color: var(--color-footer-text);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: rem(25) rem(15);
+    padding-bottom: rem(35);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(md) {
+      gap: rem(30);
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: rem(9);
+  }
+
+  &__title {
+    margin-bottom: rem(8);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: rem(14);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  &__text,
+  &__link {
+    font-size: rem(11);
+  }
+
+  &__link:hover {
+    color: var(--color-accent);
+  }
+
+  &__form {
+    display: flex;
+    width: 100%;
+    margin-top: rem(8);
+  }
+
+  &__input {
+    width: 100%;
+    min-width: 0;
+    padding: rem(10);
+    border: 1px solid var(--color-footer-field-border);
+    outline: none;
+    background: var(--color-footer-field);
+    color: var(--color-white);
+    font-size: rem(11);
+
+    &:focus {
+      border-color: var(--color-teal);
+    }
+  }
+
+  &__submit {
+    padding: 0 rem(12);
+    border: 0;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: rem(10);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: rem(20);
+    padding-top: rem(20);
+    border-top: 1px solid var(--color-footer-line);
+
+    @include mq(md) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &__copy {
+    font-size: rem(10);
+  }
+
+  &__socials {
+    display: flex;
+    gap: rem(7);
+  }
+
+  &__social {
+    @include center-box(rem(25));
+
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: rem(10);
+  }
+}

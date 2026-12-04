@@ -1,0 +1,40 @@
+@use '../abstracts' as *;
+
+.hero {
+  padding: rem(55) 0;
+  background: var(--color-bg-light);
+
+  @include mq(md) {
+    padding: rem(85) 0;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__title {
+    max-width: rem(700);
+    margin-bottom: rem(18);
+    color: var(--color-text-dark);
+    font-family: var(--font-heading);
+    font-size: clamp(#{rem(28)}, 4vw, #{rem(40)});
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    max-width: rem(650);
+    margin-bottom: rem(25);
+    color: var(--color-muted);
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(12);
+  }
+}

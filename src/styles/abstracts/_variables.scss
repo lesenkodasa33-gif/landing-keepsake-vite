@@ -1,0 +1,32 @@
+$colors: (
+  'accent': #f95858,
+  'accent-hover': #e44446,
+  'teal': #2cd5c4,
+  'text-dark': #3a3a3c,
+  'text': #666a6e,
+  'muted': #9aa0a6,
+  'bg-light': #f0f3f4,
+  'border': #e1e5e8,
+  'white': #fff,
+  'icon': #6b8791,
+  'client': #aeb4ba,
+  'footer': #2a2a2d,
+  'footer-text': #aaa,
+  'footer-line': #414145,
+  'footer-field': #333,
+  'footer-field-border': #444,
+  'overlay': rgb(30 32 36 / 82%),
+);
+$fonts: (
+  'heading': (
+    'Oswald',
+    sans-serif,
+  ),
+  'body': (
+    'Open Sans',
+    sans-serif,
+  ),
+);
+$container-width: 1170px;
+$transition: 0.25s ease;
+$work-filters: ('all', 'branding', 'identity', 'print', 'web', 'motion');

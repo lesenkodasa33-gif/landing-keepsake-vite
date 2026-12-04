@@ -1,1 +1,33 @@
-// styles go here
+@use '../abstracts' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: rem(43);
+  padding: 0 rem(22);
+  font-size: rem(12);
+  text-transform: uppercase;
+  transition:
+    background $transition,
+    color $transition;
+
+  &--primary {
+    background: var(--color-accent);
+    color: var(--color-white);
+
+    &:hover {
+      background: var(--color-accent-hover);
+    }
+  }
+
+  &--secondary {
+    background: var(--color-white);
+    color: var(--color-text-dark);
+
+    &:hover {
+      background: var(--color-text-dark);
+      color: var(--color-white);
+    }
+  }
+}

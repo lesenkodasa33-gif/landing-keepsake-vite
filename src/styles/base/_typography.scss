@@ -1,18 +1,9 @@
-*,
-html,
+@use '../abstracts' as *;
+
 body {
-  font-family: 'Montserrat', sans-serif;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-a {
-  cursor: pointer;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: rem(14);
+  line-height: 1.7;
 }

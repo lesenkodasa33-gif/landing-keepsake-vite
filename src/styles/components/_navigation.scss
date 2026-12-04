@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+.navigation {
+  &__list {
+    display: none;
+
+    @include mq(md) {
+      display: flex;
+      align-items: center;
+      gap: rem(15);
+    }
+
+    @include mq(lg) {
+      gap: rem(30);
+    }
+  }
+
+  &__link {
+    color: var(--color-text-dark);
+    font-size: rem(12);
+    text-transform: uppercase;
+    transition: color $transition;
+
+    &:hover,
+    &--active {
+      color: var(--color-accent);
+    }
+  }
+}
