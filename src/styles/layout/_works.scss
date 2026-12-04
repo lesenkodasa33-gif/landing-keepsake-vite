@@ -1,0 +1,52 @@
+@use '../abstracts' as *;
+
+.works {
+  padding: rem(35) 0;
+
+  @include mq(md) {
+    padding: rem(55) 0;
+  }
+
+  &__radio {
+    @include visually-hidden;
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(5);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: rem(6);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(md) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: rem(10);
+    }
+  }
+
+  @each $name in $work-filters {
+    &__radio[value='#{$name}']:checked ~ .section-heading .filter[for='filter-#{$name}'] {
+      @include filter-active;
+    }
+
+    &__radio[value='#{$name}']:focus-visible ~ .section-heading .filter[for='filter-#{$name}'] {
+      @include focus-ring;
+    }
+
+    @if $name != 'all' {
+      &__radio[value='#{$name}']:checked
+        ~ .works__grid
+        .works__item:not([data-category='#{$name}']) {
+        display: none;
+      }
+    }
+  }
+}

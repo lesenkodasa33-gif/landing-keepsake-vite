@@ -1,0 +1,46 @@
+@use '../abstracts' as *;
+
+.service-card {
+  text-align: center;
+
+  &__icon {
+    @include center-box(rem(65));
+
+    margin: 0 auto rem(15);
+    border-radius: 50%;
+    background: var(--color-bg-light);
+    color: var(--color-icon);
+    font-size: rem(27);
+    transition:
+      background $transition,
+      color $transition;
+
+    @include mq(md) {
+      @include center-box(rem(80));
+    }
+
+    &--heart {
+      color: var(--color-accent);
+    }
+  }
+
+  &:hover &__icon {
+    background: var(--color-teal);
+    color: var(--color-white);
+  }
+
+  &__title {
+    margin-bottom: rem(10);
+    color: var(--color-text-dark);
+    font-family: var(--font-heading);
+    font-size: rem(15);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    color: var(--color-muted);
+    font-size: rem(12);
+    line-height: 1.8;
+  }
+}

@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+.clients {
+  padding: rem(35) 0;
+
+  @include mq(md) {
+    padding: rem(55) 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: rem(18) rem(25);
+    padding: rem(15) 0 rem(25);
+    color: var(--color-client);
+    font-family: var(--font-heading);
+    font-size: rem(16);
+    font-weight: 500;
+
+    @include mq(md) {
+      justify-content: space-around;
+      gap: rem(20);
+    }
+  }
+}

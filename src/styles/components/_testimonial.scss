@@ -1,0 +1,77 @@
+@use '../abstracts' as *;
+
+.testimonial {
+  position: relative;
+  padding: rem(20);
+  background: var(--color-bg-light);
+
+  @include mq(md) {
+    padding: rem(25) rem(30);
+  }
+
+  &__quote {
+    display: block;
+    margin-bottom: rem(5);
+    color: var(--color-accent);
+    font-family: Georgia, serif;
+    font-size: rem(38);
+    line-height: 1;
+  }
+
+  &__text {
+    max-width: rem(850);
+    margin-bottom: rem(15);
+    font-size: rem(13);
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: rem(10);
+  }
+
+  &__avatar {
+    @include center-box(rem(32));
+
+    border-radius: 50%;
+    background: var(--color-teal);
+    color: var(--color-white);
+    font-size: rem(10);
+    font-weight: 700;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__name {
+    color: var(--color-text-dark);
+    font-size: rem(11);
+    text-transform: uppercase;
+  }
+
+  &__role {
+    color: var(--color-muted);
+    font-size: rem(10);
+  }
+
+  &__controls {
+    position: absolute;
+    right: rem(25);
+    bottom: rem(30);
+    display: flex;
+    gap: rem(8);
+  }
+
+  &__dot {
+    width: rem(10);
+    height: 2px;
+    background: var(--color-border);
+
+    &--active {
+      width: rem(18);
+      background: var(--color-accent);
+    }
+  }
+}

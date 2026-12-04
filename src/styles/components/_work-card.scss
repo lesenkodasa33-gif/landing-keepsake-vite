@@ -1,0 +1,51 @@
+@use '../abstracts' as *;
+
+.work-card {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-bg-light);
+
+  picture {
+    display: block;
+    height: 100%;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--color-overlay);
+    color: var(--color-white);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  &__plus {
+    @include center-box(rem(42));
+
+    border-radius: 50%;
+    background: var(--color-teal);
+    font-size: rem(28);
+  }
+
+  &:hover &__img {
+    transform: scale(1.06);
+  }
+
+  &:hover &__overlay {
+    opacity: 1;
+  }
+}

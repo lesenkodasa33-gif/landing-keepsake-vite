@@ -1,0 +1,17 @@
+@use '../abstracts' as *;
+
+.filter {
+  padding: rem(8) rem(13);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-text-dark);
+  font-family: var(--font-heading);
+  font-size: rem(11);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    @include filter-active;
+  }
+}

@@ -1,0 +1,8 @@
+@use '../abstracts' as *;
+
+.section-description {
+  margin-top: rem(-15);
+  margin-bottom: rem(30);
+  color: var(--color-muted);
+  font-size: rem(12);
+}

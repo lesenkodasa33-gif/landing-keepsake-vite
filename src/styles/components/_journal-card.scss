@@ -1,0 +1,65 @@
+@use '../abstracts' as *;
+
+.journal-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: rem(18);
+  align-items: start;
+
+  @include mq(sm) {
+    grid-template-columns: rem(90) 1fr;
+    gap: rem(12);
+  }
+
+  @include mq(md) {
+    grid-template-columns: rem(110) 1fr;
+    gap: rem(18);
+  }
+
+  &__image {
+    width: 100%;
+    height: rem(180);
+    object-fit: cover;
+
+    @include mq(sm) {
+      width: rem(90);
+      height: rem(110);
+    }
+
+    @include mq(md) {
+      width: rem(110);
+    }
+  }
+
+  &__meta {
+    display: block;
+    margin-bottom: rem(8);
+    color: var(--color-muted);
+    font-size: rem(12);
+  }
+
+  &__title {
+    margin-bottom: rem(8);
+    color: var(--color-text-dark);
+    font-size: rem(15);
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    margin-bottom: rem(12);
+    color: var(--color-muted);
+    font-size: rem(12);
+  }
+
+  &__link {
+    color: var(--color-accent);
+    font-size: rem(12);
+    text-transform: uppercase;
+
+    &:hover {
+      color: var(--color-accent-hover);
+    }
+  }
+}
