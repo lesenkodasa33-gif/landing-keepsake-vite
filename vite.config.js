@@ -2,9 +2,8 @@ import vituum from 'vituum';
 import pug from '@vituum/vite-plugin-pug';
 import path from 'path';
 
-export default ({ command }) => ({
-  // base потрібен лише для збірки під GitHub Pages
-  base: command === 'build' ? '/landing-keepsake-vite/' : '/',
+export default ({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? '/landing-keepsake-vite/' : '/',
   plugins: [
     vituum({
       imports: {
